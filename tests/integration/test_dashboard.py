@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from collections.abc import Mapping
 from pathlib import Path
+from urllib.parse import urlparse
 
 import pytest
 from dashboard import (
@@ -47,9 +48,10 @@ def test_dashboard_collects_with_backoff_and_separates_verified_vs_estimated(
             return 200, {}, json.dumps([{"login": f"u{i}"} for i in range(22)]).encode("utf-8")
         if "search/issues" in url:
             return 200, {}, json.dumps({"total_count": 104}).encode("utf-8")
-        if "pypi.org" in url:
+        hostname = urlparse(url).hostname
+        if hostname == "pypi.org":
             return 200, {}, json.dumps({"info": {"version": "0.1.0"}}).encode("utf-8")
-        if "pypistats.org" in url:
+        if hostname == "pypistats.org":
             return 200, {}, json.dumps({"data": {"last_month": 15200}}).encode("utf-8")
         return 404, {}, b"{}"
 
