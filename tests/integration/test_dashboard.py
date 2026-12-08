@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 import json
-from urllib.parse import urlparse
 from collections.abc import Mapping
 from pathlib import Path
+from urllib.parse import urlparse
 
 import pytest
 from dashboard import (
