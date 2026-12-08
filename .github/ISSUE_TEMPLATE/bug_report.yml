@@ -1,0 +1,32 @@
+name: Bug Report
+description: Report a bug, false negative, false positive, or crash in cloakline.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        Please do **not** paste real secrets, API keys, or production PII into this issue.
+        Use synthetic test examples instead.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug or unexpected redaction behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal Reproduction
+      description: Python snippet or CLI command using synthetic values.
+      render: python
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "Python 3.12, cloakline 0.1.0, OS"
+    validations:
+      required: true

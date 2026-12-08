@@ -1,0 +1,26 @@
+name: New Detector Request
+description: Propose a new checksum-validated PII or secret detector.
+title: "[Detector]: "
+labels: ["detector", "good first issue"]
+body:
+  - type: input
+    id: format_name
+    attributes:
+      label: Secret or PII Format Name
+      placeholder: "e.g., Twilio API Key, UK National Insurance Number"
+    validations:
+      required: true
+  - type: textarea
+    id: specification
+    attributes:
+      label: Format Specification & Validation Rules
+      description: Prefix, length, character set, and any checksum algorithm (Luhn, mod-97, Verhoeff, etc.).
+    validations:
+      required: true
+  - type: textarea
+    id: synthetic_examples
+    attributes:
+      label: Synthetic True-Positive & False-Positive Test Cases
+      description: Provide synthetic examples only (never real credentials).
+    validations:
+      required: true

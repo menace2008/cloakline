@@ -1,0 +1,19 @@
+name: Feature Request
+description: Propose a new action, adapter, CLI flag, or policy capability.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: Describe the use case or workflow that cloakline does not cover yet.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Design
+      description: Suggested API or CLI interface (must remain zero runtime dependencies).
+    validations:
+      required: true

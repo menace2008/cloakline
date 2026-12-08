@@ -1,0 +1,35 @@
+name: PR Check
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  pr-metadata:
+    name: Validate PR Title & Hygiene
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Validate Conventional PR title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          python - <<'PY'
+          import os, re, sys
+          title = os.environ.get("PR_TITLE", "").strip()
+          pattern = r"^(feat|fix|docs|chore|ci|refactor|test|security|perf|build)(\([a-z0-9_-]+\))?: .{3,}$"
+          if not re.match(pattern, title):
+              print(f"Invalid PR title: {title!r}")
+              print("Expected format: '<type>(optional-scope): <summary>'")
+              sys.exit(1)
+          print(f"PR title valid: {title!r}")
+          PY
+      - name: Check CHANGELOG.md presence
+        run: test -f CHANGELOG.md
